@@ -32,4 +32,11 @@
 - [x] Test three-card spread flow
 - [x] Test avatar video playback and replay
 - [x] Verify graceful fallback when avatar unavailable
-- [ ] Create final checkpoint
+- [x] Create final checkpoint
+
+## Bug Fixes & New Features
+- [x] Fix "unable to connect to Oracle" error
+- [x] Replace built-in LLM with Hugging Face Kimi k2 thinking model
+- [x] Add animated mystic avatar to home screen
+- [x] Ensure each reading is personalized based on user's question
+- [x] Test end-to-end with new LLM integration

@@ -1,12 +1,95 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
+import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, withSequence } from "react-native-reanimated";
+import { Image } from "expo-image";
 import { ScreenContainer } from "@/components/screen-container";
 import { trpc } from "@/lib/trpc";
 import { useColors } from "@/hooks/use-colors";
 
 type SpreadType = "single" | "three-card";
+
+// Animated Mystic Avatar Component
+function MysticAvatar() {
+  const colors = useColors();
+  const glowOpacity = useSharedValue(0.3);
+  const floatY = useSharedValue(0);
+
+  useEffect(() => {
+    // Pulsing glow effect
+    glowOpacity.value = withRepeat(
+      withSequence(
+        withTiming(0.8, { duration: 2000 }),
+        withTiming(0.3, { duration: 2000 })
+      ),
+      -1,
+      false
+    );
+
+    // Floating animation
+    floatY.value = withRepeat(
+      withSequence(
+        withTiming(-8, { duration: 2500 }),
+        withTiming(0, { duration: 2500 })
+      ),
+      -1,
+      false
+    );
+  }, []);
+
+  const glowStyle = useAnimatedStyle(() => ({
+    opacity: glowOpacity.value,
+  }));
+
+  const floatStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: floatY.value }],
+  }));
+
+  return (
+    <View className="relative items-center justify-center" style={{ width: 200, height: 200 }}>
+      {/* Outer glow */}
+      <Animated.View
+        style={[
+          glowStyle,
+          {
+            position: "absolute",
+            width: 180,
+            height: 180,
+            borderRadius: 90,
+            backgroundColor: colors.primary,
+            shadowColor: colors.primary,
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.8,
+            shadowRadius: 30,
+          },
+        ]}
+      />
+
+      {/* Avatar image with float animation */}
+      <Animated.View style={floatStyle}>
+        <View
+          className="rounded-full overflow-hidden border-4"
+          style={{
+            borderColor: colors.primary,
+            width: 160,
+            height: 160,
+            shadowColor: colors.primary,
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.6,
+            shadowRadius: 20,
+          }}
+        >
+          <Image
+            source={require("@/assets/images/mystic-avatar.webp")}
+            style={{ width: "100%", height: "100%" }}
+            contentFit="cover"
+          />
+        </View>
+      </Animated.View>
+    </View>
+  );
+}
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -50,6 +133,11 @@ export default function HomeScreen() {
     <ScreenContainer className="p-6">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-1 gap-8 justify-center">
+          {/* Animated Mystic Avatar */}
+          <View className="items-center">
+            <MysticAvatar />
+          </View>
+
           {/* Header with mystical welcome */}
           <View className="items-center gap-3">
             <Text className="text-4xl font-bold text-foreground text-center">

@@ -49,7 +49,8 @@ function buildUserPrompt(question: string, cards: DrawnCard[]): string {
 }
 
 /**
- * Generate interpretation using built-in LLM
+ * Generate interpretation using built-in Manus LLM API
+ * Provides personalized, thoughtful tarot interpretations
  */
 export async function generateInterpretation(
   question: string,
@@ -58,34 +59,28 @@ export async function generateInterpretation(
   const userPrompt = buildUserPrompt(question, cards);
 
   try {
-    // Call the built-in LLM API endpoint
-    const response = await fetch("http://localhost:3000/api/llm/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        messages: [
-          {
-            role: "system",
-            content: TAROT_SYSTEM_PROMPT,
-          },
-          {
-            role: "user",
-            content: userPrompt,
-          },
-        ],
-        temperature: 0.8,
-        maxTokens: 800,
-      }),
+    // Import LLM helper from server core
+    const { invokeLLM } = await import("../_core/llm");
+
+    const response = await invokeLLM({
+      messages: [
+        {
+          role: "system",
+          content: TAROT_SYSTEM_PROMPT,
+        },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+      maxTokens: 800,
     });
 
-    if (!response.ok) {
-      throw new Error(`LLM API error: ${response.status} ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data.content || data.message || "The cards remain silent at this time.";
+    const messageContent = response.choices[0]?.message?.content;
+    const interpretation = typeof messageContent === "string" 
+      ? messageContent 
+      : "The cards remain silent at this time.";
+    return interpretation;
   } catch (error) {
     console.error("Failed to generate interpretation:", error);
     throw new Error("Unable to generate interpretation at this time");
