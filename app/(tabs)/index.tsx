@@ -1,46 +1,167 @@
-import { ScrollView, Text, View, TouchableOpacity } from "react-native";
-
+import { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
+import { useRouter } from "expo-router";
+import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
+import { trpc } from "@/lib/trpc";
+import { useColors } from "@/hooks/use-colors";
 
-/**
- * Home Screen - NativeWind Example
- *
- * This template uses NativeWind (Tailwind CSS for React Native).
- * You can use familiar Tailwind classes directly in className props.
- *
- * Key patterns:
- * - Use `className` instead of `style` for most styling
- * - Theme colors: use tokens directly (bg-background, text-foreground, bg-primary, etc.); no dark: prefix needed
- * - Responsive: standard Tailwind breakpoints work on web
- * - Custom colors defined in tailwind.config.js
- */
+type SpreadType = "single" | "three-card";
+
 export default function HomeScreen() {
+  const router = useRouter();
+  const colors = useColors();
+  const [question, setQuestion] = useState("");
+  const [spreadType, setSpreadType] = useState<SpreadType>("single");
+
+  const createReadingMutation = trpc.tarot.createReading.useMutation({
+    onSuccess: (data) => {
+      // Navigate to reading display screen with reading data
+      router.push({
+        pathname: "/reading" as any,
+        params: {
+          readingId: data.id,
+          question: data.question,
+          spreadType: data.spreadType,
+          cards: JSON.stringify(data.cards),
+          interpretation: data.interpretationText,
+        },
+      });
+    },
+    onError: (error) => {
+      console.error("Failed to create reading:", error);
+    },
+  });
+
+  const handleBeginReading = async () => {
+    if (!question.trim()) {
+      return;
+    }
+
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+    createReadingMutation.mutate({
+      question: question.trim(),
+      spreadType,
+    });
+  };
+
   return (
     <ScreenContainer className="p-6">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1 gap-8">
-          {/* Hero Section */}
-          <View className="items-center gap-2">
-            <Text className="text-4xl font-bold text-foreground">Welcome</Text>
-            <Text className="text-base text-muted text-center">
-              Edit app/(tabs)/index.tsx to get started
+        <View className="flex-1 gap-8 justify-center">
+          {/* Header with mystical welcome */}
+          <View className="items-center gap-3">
+            <Text className="text-4xl font-bold text-foreground text-center">
+              Mystic Oracle
+            </Text>
+            <Text className="text-base text-muted text-center leading-relaxed">
+              Seek guidance from the ancient cards. Ask your question and let the cosmos reveal its wisdom.
             </Text>
           </View>
 
-          {/* Example Card */}
-          <View className="w-full max-w-sm self-center bg-surface rounded-2xl p-6 shadow-sm border border-border">
-            <Text className="text-lg font-semibold text-foreground mb-2">NativeWind Ready</Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              Use Tailwind CSS classes directly in your React Native components.
-            </Text>
+          {/* Question Input */}
+          <View className="gap-3">
+            <Text className="text-sm font-semibold text-foreground">Your Question</Text>
+            <TextInput
+              className="bg-surface rounded-2xl p-4 text-foreground border-2 border-border min-h-[120px]"
+              placeholder="What guidance do you seek?"
+              placeholderTextColor={colors.muted}
+              value={question}
+              onChangeText={setQuestion}
+              multiline
+              numberOfLines={4}
+              textAlignVertical="top"
+              returnKeyType="done"
+              editable={!createReadingMutation.isPending}
+            />
           </View>
 
-          {/* Example Button */}
-          <View className="items-center">
-            <TouchableOpacity className="bg-primary px-6 py-3 rounded-full active:opacity-80">
-              <Text className="text-background font-semibold">Get Started</Text>
-            </TouchableOpacity>
+          {/* Spread Type Selector */}
+          <View className="gap-3">
+            <Text className="text-sm font-semibold text-foreground">Choose Your Spread</Text>
+            <View className="flex-row gap-3">
+              <TouchableOpacity
+                className="flex-1 bg-surface rounded-xl p-4 border-2"
+                style={{
+                  borderColor: spreadType === "single" ? colors.primary : colors.border,
+                  opacity: createReadingMutation.isPending ? 0.6 : 1,
+                }}
+                onPress={() => {
+                  if (!createReadingMutation.isPending) {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setSpreadType("single");
+                  }
+                }}
+                disabled={createReadingMutation.isPending}
+              >
+                <Text
+                  className="text-center font-semibold"
+                  style={{ color: spreadType === "single" ? colors.primary : colors.foreground }}
+                >
+                  Single Card
+                </Text>
+                <Text className="text-xs text-muted text-center mt-1">
+                  Quick insight
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                className="flex-1 bg-surface rounded-xl p-4 border-2"
+                style={{
+                  borderColor: spreadType === "three-card" ? colors.primary : colors.border,
+                  opacity: createReadingMutation.isPending ? 0.6 : 1,
+                }}
+                onPress={() => {
+                  if (!createReadingMutation.isPending) {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setSpreadType("three-card");
+                  }
+                }}
+                disabled={createReadingMutation.isPending}
+              >
+                <Text
+                  className="text-center font-semibold"
+                  style={{ color: spreadType === "three-card" ? colors.primary : colors.foreground }}
+                >
+                  Three-Card
+                </Text>
+                <Text className="text-xs text-muted text-center mt-1">
+                  Past · Present · Future
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
+
+          {/* Begin Reading Button */}
+          <TouchableOpacity
+            className="rounded-full py-4 px-8"
+            style={{
+              backgroundColor: colors.primary,
+              opacity: !question.trim() || createReadingMutation.isPending ? 0.5 : 1,
+            }}
+            onPress={handleBeginReading}
+            disabled={!question.trim() || createReadingMutation.isPending}
+          >
+            {createReadingMutation.isPending ? (
+              <View className="flex-row items-center justify-center gap-2">
+                <ActivityIndicator color={colors.background} />
+                <Text className="text-center font-bold text-lg" style={{ color: colors.background }}>
+                  Consulting the Oracle...
+                </Text>
+              </View>
+            ) : (
+              <Text className="text-center font-bold text-lg" style={{ color: colors.background }}>
+                Begin Reading
+              </Text>
+            )}
+          </TouchableOpacity>
+
+          {createReadingMutation.isError && (
+            <Text className="text-error text-center text-sm">
+              Unable to connect to the Oracle. Please try again.
+            </Text>
+          )}
         </View>
       </ScrollView>
     </ScreenContainer>

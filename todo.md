@@ -1,0 +1,35 @@
+# Project TODO
+
+## Branding & Assets
+- [x] Generate mystical tarot app logo
+- [x] Update app.config.ts with branding info
+
+## Database & Backend
+- [x] Create database schema (persona_configs, readings tables)
+- [x] Seed initial persona configuration (v1)
+- [x] Implement tarot card engine (draw logic, shuffle, upright/reversed)
+- [x] Implement LLM interpretation generation
+- [x] Create API endpoints (POST /readings/draw, POST /readings/interpret, GET /readings/:id)
+
+## HeyGen Integration
+- [x] Set up HeyGen MCP server connection
+- [x] Test avatar video generation with sample text
+- [x] Implement avatar render pipeline (non-blocking)
+- [x] Handle video generation failures gracefully
+
+## Mobile App UI
+- [x] Update theme colors (dark purple gradients, gold accents)
+- [x] Create Home Screen (question input, spread selector)
+- [x] Create Reading Display Screen (avatar video, cards, interpretation)
+- [x] Build tarot card component (visual display)
+- [x] Build avatar video player component
+- [x] Implement navigation between screens
+- [x] Add loading states and error handling
+- [x] Test end-to-end user flows
+
+## Testing & Delivery
+- [x] Test single card reading flow
+- [x] Test three-card spread flow
+- [x] Test avatar video playback and replay
+- [x] Verify graceful fallback when avatar unavailable
+- [ ] Create final checkpoint
