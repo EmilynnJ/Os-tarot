@@ -1,7 +1,9 @@
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { useState } from "react";
 import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
+import { SpeakingAvatar } from "@/components/speaking-avatar";
 import { useColors } from "@/hooks/use-colors";
 
 interface DrawnCard {
@@ -15,6 +17,7 @@ export default function ReadingScreen() {
   const router = useRouter();
   const colors = useColors();
   const params = useLocalSearchParams();
+  const [showFullReading, setShowFullReading] = useState(false);
 
   const question = params.question as string;
   const spreadType = params.spreadType as string;
@@ -32,14 +35,15 @@ export default function ReadingScreen() {
     <ScreenContainer className="p-6">
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <View className="gap-6">
-          {/* Header */}
-          <View className="items-center gap-2">
-            <Text className="text-2xl font-bold text-foreground text-center">
-              Your Reading
+          {/* Speaking Avatar with Interpretation */}
+          <View className="mb-6">
+            <Text className="text-sm text-muted text-center mb-3 italic">
+              Your Question: "{question}"
             </Text>
-            <Text className="text-sm text-muted text-center italic">
-              "{question}"
-            </Text>
+            <SpeakingAvatar
+              interpretation={interpretation}
+              onComplete={() => setShowFullReading(true)}
+            />
           </View>
 
           {/* Cards Display */}
