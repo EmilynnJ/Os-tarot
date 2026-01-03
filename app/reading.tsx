@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
-import { SpeakingAvatar } from "@/components/speaking-avatar";
+import { ImmersiveAvatar } from "@/components/immersive-avatar";
 import { useColors } from "@/hooks/use-colors";
 
 interface DrawnCard {
@@ -31,19 +31,28 @@ export default function ReadingScreen() {
     router.back();
   };
 
+  // Show immersive avatar first, then full reading details
+  if (!showFullReading) {
+    return (
+      <ImmersiveAvatar
+        interpretation={interpretation}
+        onComplete={() => setShowFullReading(true)}
+      />
+    );
+  }
+
   return (
     <ScreenContainer className="p-6">
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <View className="gap-6">
-          {/* Speaking Avatar with Interpretation */}
-          <View className="mb-6">
-            <Text className="text-sm text-muted text-center mb-3 italic">
-              Your Question: "{question}"
+          {/* Header with question */}
+          <View className="items-center gap-2 mb-4">
+            <Text className="text-2xl font-bold text-foreground text-center">
+              Your Reading
             </Text>
-            <SpeakingAvatar
-              interpretation={interpretation}
-              onComplete={() => setShowFullReading(true)}
-            />
+            <Text className="text-sm text-muted text-center italic">
+              "{question}"
+            </Text>
           </View>
 
           {/* Cards Display */}

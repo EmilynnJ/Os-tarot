@@ -47,7 +47,7 @@ function MysticAvatar() {
   }));
 
   return (
-    <View className="relative items-center justify-center w-full" style={{ height: 400 }}>
+    <View className="relative items-center justify-center w-full" style={{ height: 500 }}>
       {/* Mystical background glow */}
       <Animated.View
         style={[
@@ -57,33 +57,18 @@ function MysticAvatar() {
             width: "100%",
             height: "100%",
             backgroundColor: colors.primary,
-            opacity: 0.1,
-            borderRadius: 20,
+            opacity: 0.15,
           },
         ]}
       />
 
-      {/* Full-body avatar image with float animation */}
+      {/* Full-body avatar image with float animation - no border, seamless */}
       <Animated.View style={[floatStyle, { width: "100%", height: "100%" }]}>
-        <View
-          className="rounded-2xl overflow-hidden"
-          style={{
-            width: "100%",
-            height: "100%",
-            shadowColor: colors.primary,
-            shadowOffset: { width: 0, height: 0 },
-            shadowOpacity: 0.8,
-            shadowRadius: 30,
-          }}
-        >
-          <Image
-            source={require("@/assets/images/mystic-avatar.webp")}
-            style={{ width: "100%", height: "100%" }}
-            contentFit="cover"
-          />
-          
-
-        </View>
+        <Image
+          source={require("@/assets/images/mystic-avatar.jpg")}
+          style={{ width: "100%", height: "100%" }}
+          contentFit="cover"
+        />
       </Animated.View>
     </View>
   );

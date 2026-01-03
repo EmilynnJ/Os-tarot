@@ -48,3 +48,17 @@
 - [x] Integrate video avatar that speaks the tarot interpretation
 - [x] Add animated speaking effects and typewriter text reveal
 - [x] Test complete avatar speaking experience
+
+## HeyGen Video Avatar Integration
+- [ ] Configure HeyGen MCP and test connection
+- [ ] Upload mystic avatar image to HeyGen
+- [ ] Create avatar video generation service
+- [ ] Integrate video generation into reading flow
+- [ ] Add video player with proper loading states
+- [ ] Test complete talking avatar video experience
+
+## Immersive Avatar Experience
+- [x] Redesign avatar to fill entire screen (no boxes/frames)
+- [x] Create seamless background blend effect
+- [x] Position avatar as if looking directly at user
+- [x] Make avatar feel present and alive, not like a picture
