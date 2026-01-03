@@ -83,13 +83,23 @@ export function ImmersiveAvatar({ interpretation, onComplete }: ImmersiveAvatarP
         contentFit="cover"
       />
       
-      {/* Dark shimmery overlay */}
+      {/* Deep mystical dark overlay */}
       <View
         style={{
           position: "absolute",
           width: "100%",
           height: "100%",
-          backgroundColor: "rgba(15, 5, 35, 0.4)",
+          backgroundColor: "rgba(5, 0, 20, 0.65)",
+        }}
+      />
+      
+      {/* Mystical violet atmospheric glow */}
+      <View
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(85, 10, 140, 0.2)",
         }}
       />
       {/* Fullscreen avatar - no boxes, no frames */}

@@ -162,13 +162,23 @@ export default function HomeScreen() {
         contentFit="cover"
       />
       
-      {/* Dark shimmery overlay */}
+      {/* Deep mystical dark overlay with purple/violet tones */}
       <View
         style={{
           position: "absolute",
           width: "100%",
           height: "100%",
-          backgroundColor: "rgba(20, 10, 40, 0.3)",
+          backgroundColor: "rgba(10, 5, 25, 0.6)",
+        }}
+      />
+      
+      {/* Mystical purple atmospheric glow */}
+      <View
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(75, 0, 130, 0.15)",
         }}
       />
       
