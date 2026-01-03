@@ -71,71 +71,41 @@ function MysticAvatar() {
         />
       </Animated.View>
 
-      {/* Soft fade at edges using semi-transparent overlays */}
-      {/* Top fade */}
-      {[...Array(8)].map((_, i) => (
-        <View
-          key={`top-${i}`}
-          pointerEvents="none"
-          style={{
+      {/* Shimmery magical glow effect around avatar */}
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          glowStyle,
+          {
             position: "absolute",
-            top: i * 10,
-            left: 0,
-            right: 0,
-            height: 10,
-            backgroundColor: colors.background,
-            opacity: (8 - i) * 0.1,
-          }}
-        />
-      ))}
-      {/* Bottom fade */}
-      {[...Array(8)].map((_, i) => (
-        <View
-          key={`bottom-${i}`}
-          pointerEvents="none"
-          style={{
+            width: "100%",
+            height: "100%",
+            borderRadius: 20,
+            shadowColor: "#FFD700",
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.6,
+            shadowRadius: 40,
+          },
+        ]}
+      />
+      
+      {/* Shimmery edge glow - golden magical aura */}
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          glowStyle,
+          {
             position: "absolute",
-            bottom: i * 10,
-            left: 0,
-            right: 0,
-            height: 10,
-            backgroundColor: colors.background,
-            opacity: (8 - i) * 0.1,
-          }}
-        />
-      ))}
-      {/* Left fade */}
-      {[...Array(6)].map((_, i) => (
-        <View
-          key={`left-${i}`}
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: i * 10,
-            width: 10,
-            backgroundColor: colors.background,
-            opacity: (6 - i) * 0.12,
-          }}
-        />
-      ))}
-      {/* Right fade */}
-      {[...Array(6)].map((_, i) => (
-        <View
-          key={`right-${i}`}
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            right: i * 10,
-            width: 10,
-            backgroundColor: colors.background,
-            opacity: (6 - i) * 0.12,
-          }}
-        />
-      ))}
+            top: -20,
+            left: -20,
+            right: -20,
+            bottom: -20,
+            borderWidth: 2,
+            borderColor: "rgba(255, 215, 0, 0.3)",
+            borderRadius: 30,
+          },
+        ]}
+      />
     </View>
   );
 }
