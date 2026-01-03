@@ -150,16 +150,26 @@ export default function HomeScreen() {
 
   return (
     <ScreenContainer>
-      {/* Cosmic ethereal background */}
+      {/* Cosmic ethereal background - vibrant */}
       <Image
         source={require("@/assets/images/cosmic-background.webp")}
         style={{
           position: "absolute",
           width: "100%",
           height: "100%",
-          opacity: 0.25,
+          opacity: 0.6,
         }}
         contentFit="cover"
+      />
+      
+      {/* Dark shimmery overlay */}
+      <View
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(20, 10, 40, 0.3)",
+        }}
       />
       
       <View className="p-6" style={{ position: "relative", zIndex: 1 }}>

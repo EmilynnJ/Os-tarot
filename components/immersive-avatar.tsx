@@ -71,16 +71,26 @@ export function ImmersiveAvatar({ interpretation, onComplete }: ImmersiveAvatarP
 
   return (
     <View style={{ flex: 1, width, height, backgroundColor: colors.background }}>
-      {/* Cosmic ethereal background */}
+      {/* Cosmic ethereal background - vibrant */}
       <Image
         source={require("@/assets/images/cosmic-background.webp")}
         style={{
           position: "absolute",
           width: "100%",
           height: "100%",
-          opacity: 0.2,
+          opacity: 0.7,
         }}
         contentFit="cover"
+      />
+      
+      {/* Dark shimmery overlay */}
+      <View
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(15, 5, 35, 0.4)",
+        }}
       />
       {/* Fullscreen avatar - no boxes, no frames */}
       <Animated.View style={[{ flex: 1, width: "100%", height: "100%" }, breatheStyle]}>
