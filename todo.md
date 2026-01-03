@@ -68,3 +68,8 @@
 - [x] Add soft gradient fade-out at edges
 - [x] Make avatar blend naturally into cosmic background
 - [x] Ensure no visible rectangle/box containing avatar
+
+## Cosmic Background
+- [x] Download ethereal cosmic background image
+- [x] Integrate background into app screens
+- [x] Ensure avatar blends naturally with new background

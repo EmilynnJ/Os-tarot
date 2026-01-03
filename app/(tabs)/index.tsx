@@ -179,7 +179,20 @@ export default function HomeScreen() {
   };
 
   return (
-    <ScreenContainer className="p-6">
+    <ScreenContainer>
+      {/* Cosmic ethereal background */}
+      <Image
+        source={require("@/assets/images/cosmic-background.webp")}
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          opacity: 0.25,
+        }}
+        contentFit="cover"
+      />
+      
+      <View className="p-6" style={{ position: "relative", zIndex: 1 }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-1 gap-8 justify-center">
           {/* Animated Mystic Avatar */}
@@ -301,6 +314,7 @@ export default function HomeScreen() {
           )}
         </View>
       </ScrollView>
+      </View>
     </ScreenContainer>
   );
 }
