@@ -62,3 +62,9 @@
 - [x] Create seamless background blend effect
 - [x] Position avatar as if looking directly at user
 - [x] Make avatar feel present and alive, not like a picture
+
+## Avatar Border Fixes
+- [x] Remove all harsh edges and borders around avatar
+- [x] Add soft gradient fade-out at edges
+- [x] Make avatar blend naturally into cosmic background
+- [x] Ensure no visible rectangle/box containing avatar

@@ -47,8 +47,8 @@ function MysticAvatar() {
   }));
 
   return (
-    <View className="relative items-center justify-center w-full" style={{ height: 500 }}>
-      {/* Mystical background glow */}
+    <View className="relative w-full" style={{ height: 500 }}>
+      {/* Mystical background glow - subtle */}
       <Animated.View
         style={[
           glowStyle,
@@ -57,19 +57,85 @@ function MysticAvatar() {
             width: "100%",
             height: "100%",
             backgroundColor: colors.primary,
-            opacity: 0.15,
+            opacity: 0.05,
           },
         ]}
       />
 
-      {/* Full-body avatar image with float animation - no border, seamless */}
-      <Animated.View style={[floatStyle, { width: "100%", height: "100%" }]}>
+      {/* Avatar image with float animation - seamlessly blended */}
+      <Animated.View style={[floatStyle, { width: "100%", height: "100%", alignItems: "center", justifyContent: "center" }]}>
         <Image
           source={require("@/assets/images/mystic-avatar.jpg")}
-          style={{ width: "100%", height: "100%" }}
+          style={{ width: "100%", height: "100%", opacity: 0.95 }}
           contentFit="cover"
         />
       </Animated.View>
+
+      {/* Soft fade at edges using semi-transparent overlays */}
+      {/* Top fade */}
+      {[...Array(8)].map((_, i) => (
+        <View
+          key={`top-${i}`}
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: i * 10,
+            left: 0,
+            right: 0,
+            height: 10,
+            backgroundColor: colors.background,
+            opacity: (8 - i) * 0.1,
+          }}
+        />
+      ))}
+      {/* Bottom fade */}
+      {[...Array(8)].map((_, i) => (
+        <View
+          key={`bottom-${i}`}
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            bottom: i * 10,
+            left: 0,
+            right: 0,
+            height: 10,
+            backgroundColor: colors.background,
+            opacity: (8 - i) * 0.1,
+          }}
+        />
+      ))}
+      {/* Left fade */}
+      {[...Array(6)].map((_, i) => (
+        <View
+          key={`left-${i}`}
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: i * 10,
+            width: 10,
+            backgroundColor: colors.background,
+            opacity: (6 - i) * 0.12,
+          }}
+        />
+      ))}
+      {/* Right fade */}
+      {[...Array(6)].map((_, i) => (
+        <View
+          key={`right-${i}`}
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            right: i * 10,
+            width: 10,
+            backgroundColor: colors.background,
+            opacity: (6 - i) * 0.12,
+          }}
+        />
+      ))}
     </View>
   );
 }
